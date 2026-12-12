@@ -7,28 +7,28 @@ import pdf732 from '/pdf/732 - Quando a lei nos conduz a Cristo - Boletim virtua
 
 // Boletim atual (mais recente)
 export const currentBulletin: Bulletin = {
-  title: 'Deixem vir a mim os pequeninos',
+  title: 'Quando Jesus passa - Boletim',
   date: '13/12/2026',
   version: '735',
   pdf: pdf735,
 };
 
 export const previousBulletin1: Bulletin = {
-  title: 'Até aqui nos ajudou o Senhor',
+  title: 'Deixem vir a mim os pequeninos',
   date: '06/12/2026',
   version: '734',
   pdf: pdf734,
 };
 
 export const previousBulletin2: Bulletin = {
-  title: 'Quando a lei nos conduz a Cristo',
+  title: 'Até aqui nos ajudou o Senhor',
   date: '29/11/2026',
   version: '733',
   pdf: pdf733,
 };
 
 export const previousBulletin3: Bulletin = {
-  title: 'Casamento uma aliança diante de Deus',
+  title: 'Quando a lei nos conduz a Cristo',
   date: '22/11/2026',
   version: '732',
   pdf: pdf732,
