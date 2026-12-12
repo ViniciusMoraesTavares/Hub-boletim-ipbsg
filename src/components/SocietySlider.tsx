@@ -1,5 +1,6 @@
 import React, { useState, useRef, useEffect } from 'react';
 import { FaInstagram } from 'react-icons/fa';
+import { ChevronLeft, ChevronRight } from 'lucide-react';
 
 interface Society {
     name: string;
@@ -58,7 +59,7 @@ const SocietySlider: React.FC = () => {
             img.src = s.logo;
         });
     }, []);
-    
+
     const [current, setCurrent] = useState(0);
     const cardRef = useRef<HTMLDivElement>(null);
 
@@ -82,78 +83,87 @@ const SocietySlider: React.FC = () => {
     const society = societies[current];
 
     return (
-        <section className="py-16 bg-white" id="sociedades">
-            <div className="container mx-auto px-4">
-                <h2 className="text-4xl font-bold text-green-800 mb-4 text-center">Nossas Sociedades</h2>
-                <p className="text-gray-600 mb-12 max-w-3xl mx-auto text-center">
-                    Conheça cada sociedade da nossa igreja e como participam ativamente do crescimento espiritual e comunitário.
-                </p>
+        <section className="section bg-brand-50" id="sociedades">
+            <div className="container-page">
+                <div className="mx-auto max-w-2xl text-center">
+                    <h2 className="text-3xl font-semibold text-brand-900 sm:text-4xl">Nossas Sociedades</h2>
+                    <p className="mt-5 text-base leading-relaxed text-slate-600">
+                        Conheça cada sociedade da nossa igreja e como participam ativamente do crescimento espiritual e comunitário.
+                    </p>
+                </div>
 
                 {/* Card do slide */}
-                <div
-                    ref={cardRef}
-                    className="max-w-5xl mx-auto bg-white rounded-2xl p-8 shadow-lg flex flex-col lg:flex-row gap-8"
-                >
-                    {/* Logo à esquerda */}
-                    <div className="flex-shrink-0 flex justify-center lg:justify-center lg:self-center w-full lg:w-1/3">
-                        <img
-                            src={society.logo}
-                            alt={society.name}
-                            title={society.instagram ? "Abrir no Instagram" : ""}
-                            className="w-64 h-64 lg:w-72 lg:h-72 object-cover rounded-2xl shadow-md transition-transform duration-300 hover:scale-105 cursor-pointer"
-                            onClick={() => society.instagram && window.open(society.instagram, "_blank")}
-                        />
-                    </div>
-
-                    {/* Informações à direita */}
-                    <div className="flex flex-col w-full lg:w-2/3 text-left">
-                        <h3 className="text-2xl font-bold text-green-800 mb-4">{society.name}</h3>
-                        <div className="text-gray-700 mb-6">
-                            {society.description.map((para, idx) => (
-                                <p key={idx} className="mb-4 text-left">{para}</p>
-                            ))}
-                        </div>
-                        <p className="text-gray-700 mb-6 text-left"><strong>Missão:</strong> {society.misson}</p>
-
-                        {society.instagram && (
-                            <div className="flex justify-start">
-                                <a
-                                    href={society.instagram}
-                                    target="_blank"
-                                    rel="noopener noreferrer"
-                                    className="inline-flex items-center bg-pink-600 text-white px-6 py-2 rounded-full hover:bg-pink-700 transition-colors"
-                                >
-                                    <FaInstagram className="mr-2" />Instagram
-                                </a>
+                <div ref={cardRef} className="mx-auto mt-12 max-w-5xl">
+                    <div key={current} className="card animate-fade-in overflow-hidden p-7 sm:p-9">
+                        <div className="grid items-start gap-8 lg:grid-cols-[minmax(0,300px)_1fr] lg:gap-12">
+                            {/* Logo */}
+                            <div className="flex justify-center">
+                                <img
+                                    src={society.logo}
+                                    alt={society.name}
+                                    title={society.instagram ? "Abrir no Instagram" : ""}
+                                    onClick={() => society.instagram && window.open(society.instagram, "_blank")}
+                                    className={`h-52 w-52 rounded-3xl object-cover shadow-soft ring-1 ring-brand-100 transition-transform duration-300 sm:h-60 sm:w-60 lg:h-64 lg:w-64 ${society.instagram ? 'cursor-pointer hover:scale-105' : ''}`}
+                                />
                             </div>
-                        )}
+
+                            {/* Informações */}
+                            <div className="text-left">
+                                <h3 className="text-2xl font-semibold text-brand-900">{society.name}</h3>
+                                <div className="mt-4 space-y-4 text-sm leading-relaxed text-slate-600 sm:text-base">
+                                    {society.description.map((para, idx) => (
+                                        <p key={idx} className="text-left">{para}</p>
+                                    ))}
+                                </div>
+                                <p className="mt-5 border-l-2 border-brand-200 pl-4 text-left text-sm leading-relaxed text-slate-600 sm:text-base">
+                                    <strong className="font-semibold text-brand-800">Missão:</strong> {society.misson}
+                                </p>
+
+                                {society.instagram && (
+                                    <div className="mt-7 flex justify-start">
+                                        <a
+                                            href={society.instagram}
+                                            target="_blank"
+                                            rel="noopener noreferrer"
+                                            className="btn rounded-full bg-pink-600 px-6 py-2.5 text-white shadow-soft hover:-translate-y-0.5 hover:bg-pink-700"
+                                        >
+                                            <FaInstagram className="mr-2" aria-hidden="true" />Instagram
+                                        </a>
+                                    </div>
+                                )}
+                            </div>
+                        </div>
                     </div>
                 </div>
 
                 {/* Navegação e dots */}
-                <div className="flex justify-center items-center mt-6 space-x-4">
+                <div className="mt-8 flex items-center justify-center gap-5">
                     <button
                         onClick={prevSlide}
-                        className="bg-green-800 text-white p-2 rounded-full hover:bg-green-700 transition-colors"
+                        aria-label="Sociedade anterior"
+                        className="grid h-11 w-11 place-items-center rounded-full border border-brand-200 bg-white text-brand-700 shadow-soft transition-colors duration-200 hover:bg-brand-700 hover:text-white"
                     >
-                        &#10094;
+                        <ChevronLeft size={20} aria-hidden="true" />
                     </button>
 
-                    <div className="flex space-x-2">
-                        {societies.map((_, idx) => (
-                            <span
+                    <div className="flex items-center gap-2">
+                        {societies.map((societyItem, idx) => (
+                            <button
                                 key={idx}
-                                className={`w-3 h-3 rounded-full cursor-pointer ${idx === current ? 'bg-green-800' : 'bg-gray-300'}`}
                                 onClick={() => setCurrent(idx)}
-                            ></span>
+                                aria-label={`Ir para ${societyItem.name}`}
+                                aria-current={idx === current}
+                                className={`h-2.5 rounded-full transition-all duration-300 ${idx === current ? 'w-7 bg-brand-700' : 'w-2.5 bg-brand-200 hover:bg-brand-300'}`}
+                            />
                         ))}
                     </div>
 
                     <button
                         onClick={nextSlide}
-                        className="bg-green-800 text-white p-2 rounded-full hover:bg-green-700 transition-colors"
+                        aria-label="Próxima sociedade"
+                        className="grid h-11 w-11 place-items-center rounded-full border border-brand-200 bg-white text-brand-700 shadow-soft transition-colors duration-200 hover:bg-brand-700 hover:text-white"
                     >
-                        &#10095;
+                        <ChevronRight size={20} aria-hidden="true" />
                     </button>
                 </div>
             </div>

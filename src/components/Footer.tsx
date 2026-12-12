@@ -1,5 +1,5 @@
 import React from 'react';
-import { FaPhone, FaInstagram, FaWhatsapp  } from 'react-icons/fa';
+import { FaPhone, FaInstagram, FaWhatsapp } from 'react-icons/fa';
 import { FiMapPin, FiClock } from 'react-icons/fi';
 
 const Footer: React.FC = () => {
@@ -27,47 +27,47 @@ const Footer: React.FC = () => {
 
 
   return (
-    <footer id="contato" className="bg-green-800 text-white">
-      <div className="container mx-auto px-4 py-12">
-        <div className="grid lg:grid-cols-4 md:grid-cols-2 gap-8">
+    <footer id="contato" className="scroll-mt-24 bg-brand-950 text-white">
+      <div className="container-page py-16">
+        <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-4">
 
           {/* Logo e Informações da Igreja */}
           <div className="lg:col-span-1">
-            <div className="flex items-center space-x-2 mb-4">
-              <div className="flex items-center space-x-2">
+            <div className="flex items-center gap-3">
+              <span className="grid h-12 w-12 shrink-0 place-items-center rounded-2xl bg-white/10 ring-1 ring-white/15">
                 <img
                   src="/images/ipbsg_ico.png"
                   alt="Logo IPB"
-                  className="w-12 h-15 object-contain"
+                  className="h-8 w-8 object-contain"
                 />
-              </div>
+              </span>
               <div>
-                <h3 className="font-bold text-lg">Igreja Presbiteriana</h3>
-                <p className="text-green-200 text-sm">de Santa Gertrudes</p>
+                <h3 className="font-display text-lg font-semibold text-white">Igreja Presbiteriana</h3>
+                <p className="text-sm text-brand-200">de Santa Gertrudes</p>
               </div>
             </div>
-            <p className="text-green-200 text-sm leading-relaxed">
+            <p className="mt-5 text-sm leading-relaxed text-brand-100/80">
               Uma igreja reformada, bíblica e acolhedora, servindo a Cristo e à cidade desde 1989.
             </p>
           </div>
 
           {/* Contato */}
           <div>
-            <h4 className="font-bold text-lg mb-4 flex items-center">
-              <FaPhone size={20} className="mr-2" />
+            <h4 className="flex items-center text-base font-semibold text-white">
+              <FaPhone size={16} className="mr-2 text-brand-300" aria-hidden="true" />
               Contato
             </h4>
-            <div className="space-y-3">
+            <div className="mt-5 space-y-3">
               {contactInfo.map((contact, index) => {
                 const IconComponent = contact.icon;
                 return (
                   <div key={index}>
                     <a
                       href={contact.link}
-                      className="flex items-center space-x-2 text-green-200 hover:text-white transition-colors duration-200"
+                      className="inline-flex items-center gap-2 text-sm text-brand-100/80 transition-colors duration-200 hover:text-white"
                     >
-                      <IconComponent size={16} />
-                      <span className="text-sm">{contact.value}</span>
+                      <IconComponent size={15} aria-hidden="true" />
+                      <span>{contact.value}</span>
                     </a>
                   </div>
                 );
@@ -77,11 +77,11 @@ const Footer: React.FC = () => {
 
           {/* Endereço */}
           <div>
-            <h4 className="font-bold text-lg mb-4 flex items-center">
-              <FiMapPin size={20} className="mr-2" />
+            <h4 className="flex items-center text-base font-semibold text-white">
+              <FiMapPin size={16} className="mr-2 text-brand-300" aria-hidden="true" />
               Localização
             </h4>
-            <div className="text-green-200 text-sm space-y-2">
+            <div className="mt-5 space-y-1.5 text-sm leading-relaxed text-brand-100/80">
               <p>R. Ver. Gregório Aparecido Swenson, 245</p>
               <p>Jardim Luciana</p>
               <p>CEP: 13513-162</p>
@@ -92,14 +92,14 @@ const Footer: React.FC = () => {
 
           {/* Horários de Culto */}
           <div>
-            <h4 className="font-bold text-lg mb-4 flex items-center">
-              <FiClock size={20} className="mr-2" />
+            <h4 className="flex items-center text-base font-semibold text-white">
+              <FiClock size={16} className="mr-2 text-brand-300" aria-hidden="true" />
               Programação
             </h4>
-            <div className="space-y-2">
+            <div className="mt-5 space-y-3">
               {scheduleInfo.map((schedule, index) => (
-                <div key={index} className="text-green-200 text-sm">
-                  <span className="font-medium text-white">{schedule.day}:</span>
+                <div key={index} className="text-sm text-brand-100/80">
+                  <span className="font-semibold text-white">{schedule.day}:</span>
                   <br />
                   {schedule.times.map((time, i) => (
                     <div key={i}>{time}</div>
@@ -111,12 +111,12 @@ const Footer: React.FC = () => {
         </div>
 
         {/* Copy */}
-        <div className="mt-12 pt-8 border-t border-green-700">
+        <div className="mt-14 border-t border-white/10 pt-8">
           <div className="flex flex-col items-center justify-center text-center">
-            <p className="text-green-200 text-sm">
+            <p className="text-sm text-brand-100/70">
               © {new Date().getFullYear()} Igreja Presbiteriana de Santa Gertrudes
             </p>
-            <p className="text-green-300 text-xs mt-1">
+            <p className="mt-1 text-xs text-brand-200/60">
               Desenvolvido com ♥ para a glória de Deus
             </p>
           </div>

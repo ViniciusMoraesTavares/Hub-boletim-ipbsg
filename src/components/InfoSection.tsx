@@ -29,58 +29,54 @@ const InfoSection: React.FC = () => {
   ];
 
   return (
-    <section id="info" className="py-16 bg-white">
-      <div className="container mx-auto px-4">
+    <section id="info" className="section bg-white">
+      <div className="container-page">
         {/* Seção de Informações */}
-        <div className="text-center mb-16">
-          <h2 className="text-4xl font-bold text-green-800 mb-4">
+        <div className="mx-auto max-w-2xl text-center">
+          <h2 className="text-3xl font-semibold text-brand-900 sm:text-4xl">
             Conheça Nossa Igreja
           </h2>
-          <p className="text-gray-600 text-lg max-w-3xl mx-auto mb-12">
+          <p className="mt-5 text-base leading-relaxed text-slate-600 sm:text-lg">
             Uma igreja reformada, bíblica e acolhedora, servindo a Cristo e à cidade desde 1989.
           </p>
         </div>
 
         {/* Cards Informativos */}
-        <div className="grid md:grid-cols-3 gap-8 mb-16">
+        <div className="mt-14 grid gap-6 md:grid-cols-3">
           {infoCards.map((card, index) => {
             const IconComponent = card.icon;
             return (
-              <div
+              <article
                 key={index}
-                className="bg-gray-50 p-8 rounded-lg text-center hover:shadow-lg transition-shadow duration-300"
+                className="group rounded-3xl border border-brand-100 bg-brand-50/70 p-8 transition-all duration-300 hover:-translate-y-1 hover:bg-white hover:shadow-card"
               >
-                <div className="w-16 h-16 bg-green-800 rounded-full flex items-center justify-center mx-auto mb-4">
-                  <IconComponent className="text-white" size={24} />
+                <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-brand-700 text-white shadow-soft transition-colors duration-300 group-hover:bg-brand-800">
+                  <IconComponent size={24} aria-hidden="true" />
                 </div>
-                <h3 className="text-xl font-bold text-green-800 mb-4">
-                  {card.title}
-                </h3>
-                <p className="text-gray-600">
-                  {card.description}
-                </p>
-              </div>
+                <h3 className="mt-6 text-xl font-semibold text-brand-900">{card.title}</h3>
+                <p className="mt-3 text-sm leading-relaxed text-slate-600">{card.description}</p>
+              </article>
             );
           })}
         </div>
 
         {/* Grid de Imagens e Instagram */}
-        <div className="grid lg:grid-cols-2 gap-12 items-center">
+        <div className="mt-20 grid items-start gap-12 lg:grid-cols-2">
           {/* Grid de Imagens */}
           <div>
-            <h3 className="text-2xl font-bold text-green-800 mb-6 text-center lg:text-left">
+            <h3 className="text-center text-2xl font-semibold text-brand-900 lg:text-left">
               Momentos Especiais
             </h3>
-            <div className="grid grid-cols-2 gap-4">
+            <div className="mt-6 grid grid-cols-2 gap-4">
               {placeholderImages.map((image, index) => (
                 <div
                   key={index}
-                  className="aspect-square rounded-lg overflow-hidden shadow-md hover:shadow-lg transition-shadow duration-300"
+                  className="group aspect-square overflow-hidden rounded-2xl shadow-soft ring-1 ring-brand-100"
                 >
                   <img
                     src={image}
                     alt={`Momento especial ${index + 1}`}
-                    className="w-full h-full object-cover hover:scale-110 transition-transform duration-300"
+                    className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
                   />
                 </div>
               ))}
@@ -88,37 +84,33 @@ const InfoSection: React.FC = () => {
           </div>
 
           {/* Instagram Feed Widget */}
-          <div className="bg-white rounded-2xl p-4 shadow-lg">
-            {/* Instagram Profile Embed */}
-            <div className="mb-4">
+          <div className="card overflow-hidden p-4 sm:p-6">
+            <div className="overflow-hidden rounded-2xl ring-1 ring-brand-100">
               <iframe
                 src="https://www.instagram.com/ipb.sg/embed"
-                className="w-full h-auto min-h-[600px] border-0 rounded-lg"
+                className="h-[600px] w-full border-0"
                 title="Instagram Profile - @ipb.sg"
               ></iframe>
             </div>
-
-            <div className="text-center">
-              <p className="text-sm text-gray-600 mb-3">
-                Siga @ipb.sg no Instagram
-              </p>
-            </div>
+            <p className="mt-4 text-center text-sm text-slate-500">
+              Siga @ipb.sg no Instagram
+            </p>
           </div>
-
         </div>
-          <div className="text-center mt-4">
-            <a
-              href="https://www.instagram.com/ipb.sg/"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center text-pink-600 hover:text-pink-700 font-medium transition-colors"
-            >
-              <FaInstagram className="h-5 w-5 mr-2" />
-              Seguir no Instagram
-            </a>
-          </div>
-      </div >
-    </section >
+
+        <div className="mt-10 text-center">
+          <a
+            href="https://www.instagram.com/ipb.sg/"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="btn btn-secondary"
+          >
+            <FaInstagram className="h-4 w-4 text-pink-600" aria-hidden="true" />
+            Seguir no Instagram
+          </a>
+        </div>
+      </div>
+    </section>
   );
 };
 

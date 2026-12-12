@@ -49,9 +49,9 @@ const Header: React.FC<HeaderProps> = ({ isMenuOpen, setIsMenuOpen }) => {
   };
 
   return (
-    <header className="bg-white shadow-lg fixed w-full top-0 z-50 border-b-4 border-green-800">
-      <div className="container mx-auto px-4">
-        <div className="flex justify-between items-center h-16">
+    <header className="fixed inset-x-0 top-0 z-50 border-b border-brand-100/70 bg-white/85 backdrop-blur-md">
+      <div className="container-page">
+        <div className="flex h-16 items-center justify-between gap-4 md:h-[4.5rem]">
           {/* Logo */}
           <a
             href="#home"
@@ -60,32 +60,36 @@ const Header: React.FC<HeaderProps> = ({ isMenuOpen, setIsMenuOpen }) => {
               const element = document.querySelector('#home');
               element?.scrollIntoView({ behavior: 'smooth' });
             }}
-            className="flex items-center space-x-2 cursor-pointer"
+            className="group flex cursor-pointer items-center gap-3"
           >
-            <img
-              src="/images/ipbsg_ico_convert.webp"
-              alt="Logo IPB"
-              className="w-12 h-15 object-contain"
-            />
-            <span className="text-green-800 font-bold text-xl hidden sm:block">
-              IPB de Santa Gertrudes
+            <span className="grid h-11 w-11 shrink-0 place-items-center rounded-2xl bg-brand-50 ring-1 ring-brand-100 transition-colors duration-300 group-hover:bg-brand-100">
+              <img
+                src="/images/ipbsg_ico_convert.webp"
+                alt="Logo IPB"
+                className="h-8 w-8 object-contain"
+              />
             </span>
-            <span className="text-green-800 font-bold text-lg sm:hidden">
-              IPB de Santa Gertrudes
+            <span className="flex flex-col leading-tight">
+              <span className="font-display text-base font-semibold text-brand-900 sm:text-lg">
+                IPB de Santa Gertrudes
+              </span>
             </span>
           </a>
 
           {/* Desktop Menu */}
-          <nav className="hidden md:flex space-x-8">
+          <nav className="hidden items-center gap-1 md:flex" aria-label="Navegação principal">
             {menuItems.map((item) => {
               const IconComponent = item.icon;
               return (
                 <button
                   key={item.name}
                   onClick={() => handleMenuClick(item.href)}
-                  className="flex items-center space-x-2 text-green-800 hover:text-green-600 transition-colors duration-200 font-medium"
+                  className="group inline-flex items-center gap-2 rounded-full px-3.5 py-2 text-sm font-medium text-slate-600 transition-colors duration-200 hover:bg-brand-50 hover:text-brand-800"
                 >
-                  <IconComponent size={18} />
+                  <IconComponent
+                    size={16}
+                    className="text-brand-500 transition-colors duration-200 group-hover:text-brand-700"
+                  />
                   <span>{item.name}</span>
                 </button>
               );
@@ -93,36 +97,38 @@ const Header: React.FC<HeaderProps> = ({ isMenuOpen, setIsMenuOpen }) => {
           </nav>
 
           {/* Mobile Actions */}
-          <div className="md:hidden flex items-center gap-3">
+          <div className="flex items-center gap-2 md:hidden">
             {canInstall && (
               <button
                 onClick={handleInstallClick}
-                className="flex items-center gap-2 px-3 py-2 rounded-lg border border-green-700 text-green-800 hover:bg-green-50"
+                className="inline-flex items-center gap-2 rounded-full border border-brand-200 bg-white px-3 py-2 text-brand-800 transition-colors hover:bg-brand-50"
                 aria-label="Instalar aplicativo"
               >
-                <img src="/images/ipbsg_ico_convert.webp" alt="Instalar" className="w-5 h-5" />
-                <span className="text-sm">Instalar</span>
+                <img src="/images/ipbsg_ico_convert.webp" alt="Instalar" className="h-5 w-5" />
+                <span className="text-sm font-medium">Instalar</span>
               </button>
             )}
             <button
-              className="text-green-800 hover:text-green-600 transition-colors duration-200"
+              className="grid h-10 w-10 place-items-center rounded-xl border border-brand-100 text-brand-800 transition-colors duration-200 hover:bg-brand-50"
               onClick={() => setIsMenuOpen(!isMenuOpen)}
+              aria-label={isMenuOpen ? 'Fechar menu' : 'Abrir menu'}
+              aria-expanded={isMenuOpen}
             >
-              {isMenuOpen ? <X size={24} /> : <Menu size={24} />}
+              {isMenuOpen ? <X size={22} /> : <Menu size={22} />}
             </button>
           </div>
         </div>
 
         {/* Mobile Menu */}
         {isMenuOpen && (
-          <div className="md:hidden bg-white border-t border-gray-200 animate-fadeIn">
-            <nav className="py-4">
+          <div className="animate-fade-in border-t border-brand-100 pb-4 md:hidden">
+            <nav className="grid gap-1 pt-3" aria-label="Navegação mobile">
               {canInstall && (
                 <button
                   onClick={handleInstallClick}
-                  className="w-full flex items-center space-x-3 px-4 py-3 text-green-800 hover:bg-green-50 hover:text-green-600 transition-all duration-200"
+                  className="flex w-full items-center gap-3 rounded-2xl px-4 py-3 text-brand-800 transition-colors duration-200 hover:bg-brand-50"
                 >
-                  <img src="/images/ipbsg_ico_convert.webp" alt="Instalar" className="w-5 h-5" />
+                  <img src="/images/ipbsg_ico_convert.webp" alt="Instalar" className="h-5 w-5" />
                   <span className="font-medium">Instalar aplicativo</span>
                 </button>
               )}
@@ -132,9 +138,9 @@ const Header: React.FC<HeaderProps> = ({ isMenuOpen, setIsMenuOpen }) => {
                   <button
                     key={item.name}
                     onClick={() => handleMenuClick(item.href)}
-                    className="w-full flex items-center space-x-3 px-4 py-3 text-green-800 hover:bg-green-50 hover:text-green-600 transition-all duration-200"
+                    className="flex w-full items-center gap-3 rounded-2xl px-4 py-3 text-brand-800 transition-colors duration-200 hover:bg-brand-50"
                   >
-                    <IconComponent size={20} />
+                    <IconComponent size={18} className="text-brand-500" />
                     <span className="font-medium">{item.name}</span>
                   </button>
                 );

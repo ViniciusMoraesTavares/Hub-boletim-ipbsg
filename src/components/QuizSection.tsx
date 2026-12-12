@@ -91,32 +91,36 @@ const QuizSection: React.FC<QuizSectionProps> = ({ questions }) => {
   // ---- Escolha do modo ----
   if (!mode) {
     return (
-      <section id="quiz" className="py-16 bg-green-50">
-        <div className="container mx-auto px-4 text-center">
-          <FaRegLightbulb className="text-green-800 mx-auto mb-4" size={48} />
-          <h2 className="text-3xl font-bold text-green-800 mb-6">Escolha o modo do Quiz</h2>
-          <div className="flex flex-col sm:flex-row justify-center gap-6">
-            <button
-              onClick={() => {
-                if (quizState.isCompleted) handleReset();
-                setMode('estudo');
-              }}
-              className="px-6 py-4 bg-green-800 text-white rounded-lg shadow hover:bg-green-700 transition"
-            >
-              📝 Modo Estudo <br />
-              <span className="text-sm text-green-100">feedback imediato</span>
-            </button>
+      <section id="quiz" className="section bg-white">
+        <div className="container-page">
+          <div className="mx-auto max-w-2xl text-center">
+            <span className="mx-auto grid h-14 w-14 place-items-center rounded-2xl bg-brand-50 text-brand-700 ring-1 ring-brand-100">
+              <FaRegLightbulb size={26} aria-hidden="true" />
+            </span>
+            <h2 className="mt-6 text-3xl font-semibold text-brand-900">Escolha o modo do Quiz</h2>
+            <div className="mt-8 grid gap-4 sm:grid-cols-2">
+              <button
+                onClick={() => {
+                  if (quizState.isCompleted) handleReset();
+                  setMode('estudo');
+                }}
+                className="rounded-3xl border border-brand-100 bg-brand-50 p-6 text-left transition-all duration-300 hover:-translate-y-1 hover:border-brand-200 hover:bg-white hover:shadow-card"
+              >
+                <span className="block text-lg font-semibold text-brand-900">📝 Modo Estudo</span>
+                <span className="mt-1 block text-sm text-slate-500">feedback imediato</span>
+              </button>
 
-            <button
-              onClick={() => {
-                if (quizState.isCompleted) handleReset();
-                setMode('teste');
-              }}
-              className="px-6 py-4 bg-blue-800 text-white rounded-lg shadow hover:bg-blue-700 transition"
-            >
-              🎯 Modo Teste <br />
-              <span className="text-sm text-blue-100">resultado só no final</span>
-            </button>
+              <button
+                onClick={() => {
+                  if (quizState.isCompleted) handleReset();
+                  setMode('teste');
+                }}
+                className="rounded-3xl border border-blue-100 bg-blue-50 p-6 text-left transition-all duration-300 hover:-translate-y-1 hover:border-blue-200 hover:bg-white hover:shadow-card"
+              >
+                <span className="block text-lg font-semibold text-blue-900">🎯 Modo Teste</span>
+                <span className="mt-1 block text-sm text-slate-500">resultado só no final</span>
+              </button>
+            </div>
           </div>
         </div>
       </section>
@@ -129,16 +133,18 @@ const QuizSection: React.FC<QuizSectionProps> = ({ questions }) => {
     const timesTaken = Number(localStorage.getItem(countKey) || 0);
 
     return (
-      <section id="quiz" className="py-16 bg-green-50">
-        <div className="container mx-auto px-4">
-          <div className="max-w-2xl mx-auto text-center">
-            <div className="bg-white rounded-lg shadow-lg p-8">
-              <Award className="text-green-800 mx-auto mb-4" size={64} />
-              <h2 className="text-3xl font-bold text-green-800 mb-4">Quiz Concluído!</h2>
-              <div className="text-6xl font-bold text-green-800 mb-2">
+      <section id="quiz" className="section bg-white">
+        <div className="container-page">
+          <div className="mx-auto max-w-2xl">
+            <div className="card p-8 text-center sm:p-10">
+              <span className="mx-auto grid h-16 w-16 place-items-center rounded-full bg-brand-50 text-brand-700 ring-1 ring-brand-100">
+                <Award size={34} aria-hidden="true" />
+              </span>
+              <h2 className="mt-6 text-3xl font-semibold text-brand-900">Quiz Concluído!</h2>
+              <div className="mt-4 font-display text-6xl font-semibold text-brand-700">
                 {quizState.score}/{questions.length}
               </div>
-              <p className="text-gray-600 mb-8">
+              <p className="mt-4 text-slate-600">
                 {quizState.score === questions.length
                   ? 'Parabéns! Você acertou todas as questões!'
                   : quizState.score >= questions.length * 0.7
@@ -146,21 +152,21 @@ const QuizSection: React.FC<QuizSectionProps> = ({ questions }) => {
                     : 'Continue estudando a Palavra de Deus!'}
               </p>
               {mode === 'teste' && (
-                <div className="text-left">
+                <div className="mt-8 space-y-4 text-left">
                   {questions.map((q, i) => {
                     const userAnswer = quizState.answers[i];
                     const isCorrect = userAnswer === q.correctAnswer;
                     return (
-                      <div key={i} className="mb-4">
-                        <p className="font-semibold">
+                      <div key={i} className="rounded-2xl border border-brand-100 bg-brand-50/60 p-4">
+                        <p className="font-semibold text-brand-900">
                           {i + 1}. {q.question}
                         </p>
                         {!isCorrect && (
-                          <p className="ml-4 text-red-600">
+                          <p className="mt-1 text-sm text-red-600">
                             Sua resposta: {userAnswer !== undefined ? q.options[userAnswer] : '—'}
                           </p>
                         )}
-                        <p className={`ml-4 ${isCorrect ? 'text-green-700' : 'text-green-700'}`}>
+                        <p className="mt-1 text-sm text-brand-700">
                           Alternativa correta: {q.options[q.correctAnswer]}
                         </p>
                       </div>
@@ -168,12 +174,12 @@ const QuizSection: React.FC<QuizSectionProps> = ({ questions }) => {
                   })}
                 </div>
               )}
-              <p className="text-gray-500 mb-4">
-                Você fez este quiz <strong>{timesTaken}</strong> {timesTaken === 1 ? 'vez' : 'vezes'}.
+              <p className="mt-8 text-sm text-slate-500">
+                Você fez este quiz <strong className="text-slate-700">{timesTaken}</strong> {timesTaken === 1 ? 'vez' : 'vezes'}.
               </p>
               <button
                 onClick={handleReset}
-                className="mt-4 px-6 py-3 bg-green-800 text-white rounded-lg hover:bg-green-700 transition"
+                className="btn btn-lg btn-primary mt-6"
               >
                 Refazer Quiz
               </button>
@@ -186,43 +192,46 @@ const QuizSection: React.FC<QuizSectionProps> = ({ questions }) => {
 
   // ---- Quiz ativo ----
   return (
-    <section id="quiz" className="py-16 bg-green-50">
-      <div className="container mx-auto px-4">
-        <div className="text-center mb-12">
-          <div className="flex items-center justify-center space-x-2 mb-4">
-            <FaRegLightbulb className="text-green-800" size={32} />
-            <h2 className="text-4xl font-bold text-green-800">Quiz Bíblico</h2>
+    <section id="quiz" className="section bg-white">
+      <div className="container-page">
+        <div className="mx-auto mb-12 max-w-2xl text-center">
+          <div className="flex items-center justify-center gap-3">
+            <span className="grid h-12 w-12 place-items-center rounded-2xl bg-brand-50 text-brand-700 ring-1 ring-brand-100">
+              <FaRegLightbulb size={24} aria-hidden="true" />
+            </span>
+            <h2 className="text-3xl font-semibold text-brand-900 sm:text-4xl">Quiz Bíblico</h2>
           </div>
-          <p className="text-gray-600 text-lg">
+          <p className="mt-4 text-base leading-relaxed text-slate-600 sm:text-lg">
             {mode === 'estudo'
               ? 'Aprenda com feedback imediato'
               : 'Responda sem feedback, veja o resultado no final'}
           </p>
         </div>
 
-        <div className="max-w-2xl mx-auto">
-          <div className="bg-white rounded-lg shadow-lg overflow-hidden">
-            <div className="bg-gray-200 h-2">
+        <div className="mx-auto max-w-2xl">
+          <div className="card overflow-hidden">
+            <div className="h-1.5 w-full bg-brand-100">
               <div
-                className="bg-green-800 h-2 transition-all duration-300"
+                className="h-1.5 rounded-r-full bg-brand-600 transition-all duration-300"
                 style={{ width: `${progress}%` }}
               />
             </div>
 
-            <div className="p-8">
-              <div className="text-center mb-6">
-                <span className="text-sm text-gray-500 font-medium">
+            <div className="p-6 sm:p-8">
+              <div className="text-center">
+                <span className="text-sm font-medium text-slate-500">
                   Pergunta {quizState.currentQuestion + 1} de {questions.length}
                 </span>
               </div>
 
-              <h3 className="text-xl font-bold text-green-800 mb-8 text-center">
+              <h3 className="mt-5 text-center text-xl font-semibold text-brand-900">
                 {currentQuestion.question}
               </h3>
-              <div className="text-center mb-6">
+
+              <div className="mt-5 text-center">
                 <span
-                  className={`px-3 py-1 rounded-full text-sm font-semibold ${currentQuestion.difficulty === 'easy'
-                      ? 'bg-green-100 text-green-700'
+                  className={`inline-flex rounded-full px-3 py-1 text-sm font-semibold ${currentQuestion.difficulty === 'easy'
+                      ? 'bg-brand-100 text-brand-700'
                       : currentQuestion.difficulty === 'medium'
                         ? 'bg-blue-100 text-blue-700'
                         : 'bg-red-100 text-red-700'
@@ -236,24 +245,24 @@ const QuizSection: React.FC<QuizSectionProps> = ({ questions }) => {
                 </span>
               </div>
 
-              <div className="space-y-4 mb-8">
+              <div className="mt-8 space-y-3">
                 {currentQuestion.options.map((option, index) => {
                   const isSelected = selectedAnswer === index;
                   const isCorrect = index === currentQuestion.correctAnswer;
 
                   let buttonStyle =
-                    'w-full p-4 text-left rounded-lg border-2 transition-all duration-200';
+                    'w-full rounded-2xl border-2 p-4 text-left transition-all duration-200';
 
                   if (mode === 'estudo' && showFeedback) {
                     if (isCorrect)
-                      buttonStyle += ' border-green-800 bg-green-100 text-green-800';
+                      buttonStyle += ' border-brand-600 bg-brand-50 text-brand-900';
                     else if (isSelected && !isCorrect)
-                      buttonStyle += ' border-red-600 bg-red-100 text-red-800';
-                    else buttonStyle += ' border-gray-200';
+                      buttonStyle += ' border-red-400 bg-red-50 text-red-800';
+                    else buttonStyle += ' border-slate-200 opacity-70';
                   } else {
                     buttonStyle += isSelected
-                      ? ' border-green-800 bg-green-50 text-green-800'
-                      : ' border-gray-200 hover:border-green-800 hover:bg-green-50';
+                      ? ' border-brand-600 bg-brand-50 text-brand-900 shadow-soft'
+                      : ' border-slate-200 hover:-translate-y-0.5 hover:border-brand-400 hover:bg-brand-50/60';
                   }
 
                   return (
@@ -261,17 +270,18 @@ const QuizSection: React.FC<QuizSectionProps> = ({ questions }) => {
                       key={index}
                       onClick={() => handleSelectOption(index)}
                       disabled={mode === 'estudo' && showFeedback}
+                      aria-pressed={isSelected}
                       className={buttonStyle}
                     >
-                      <div className="flex items-center space-x-3">
-                        <div
-                          className={`w-4 h-4 rounded-full border-2 flex items-center justify-center ${isSelected ? 'border-green-800 bg-green-800' : 'border-gray-300'
+                      <div className="flex items-center gap-3">
+                        <span
+                          className={`grid h-5 w-5 shrink-0 place-items-center rounded-full border-2 transition-colors ${isSelected ? 'border-brand-600 bg-brand-600' : 'border-slate-300'
                             }`}
                         >
                           {isSelected && !showFeedback && (
-                            <CheckCircle size={14} className="text-white" />
+                            <CheckCircle size={14} className="text-white" aria-hidden="true" />
                           )}
-                        </div>
+                        </span>
                         <span className="font-medium">{option}</span>
                       </div>
                     </button>
@@ -284,10 +294,7 @@ const QuizSection: React.FC<QuizSectionProps> = ({ questions }) => {
                 <button
                   onClick={handleConfirmAnswer}
                   disabled={selectedAnswer === null}
-                  className={`w-full py-3 px-6 rounded-lg font-medium transition-all duration-200 ${selectedAnswer !== null
-                    ? 'bg-green-800 hover:bg-green-700 text-white transform hover:scale-[1.02]'
-                    : 'bg-gray-300 text-gray-500 cursor-not-allowed'
-                    }`}
+                  className="btn btn-lg btn-primary mt-8 w-full"
                 >
                   Responder
                 </button>
@@ -296,24 +303,31 @@ const QuizSection: React.FC<QuizSectionProps> = ({ questions }) => {
               {mode === 'estudo' && showFeedback && selectedAnswer !== null && (
                 <div className="mt-6 text-center">
                   {/* Correto ou Errado */}
-                  {selectedAnswer === currentQuestion.correctAnswer ? (
-                    <p className="text-green-700 font-bold text-lg mb-2">Correto!</p>
-                  ) : (
-                    <p className="text-red-600 font-bold text-lg mb-2">Errado!</p>
-                  )}
+                  <div
+                    className={`rounded-2xl border p-5 text-left ${selectedAnswer === currentQuestion.correctAnswer
+                        ? 'border-brand-200 bg-brand-50'
+                        : 'border-red-200 bg-red-50'
+                      }`}
+                  >
+                    {selectedAnswer === currentQuestion.correctAnswer ? (
+                      <p className="text-lg font-bold text-brand-700">Correto!</p>
+                    ) : (
+                      <p className="text-lg font-bold text-red-600">Errado!</p>
+                    )}
 
-                  {/* Explicação com ícone */}
-                  <div className="flex items-start justify-center gap-2 text-left max-w-xl mx-auto">
-                    <FaRegLightbulb className="text-yellow-500 mt-1" size={20} />
-                    <p className="text-gray-800">
-                      {currentQuestion.explanation}
-                    </p>
+                    {/* Explicação com ícone */}
+                    <div className="mt-3 flex items-start gap-2">
+                      <FaRegLightbulb className="mt-1 shrink-0 text-yellow-500" size={20} aria-hidden="true" />
+                      <p className="text-slate-700">
+                        {currentQuestion.explanation}
+                      </p>
+                    </div>
                   </div>
 
                   {/* Botão próximo */}
                   <button
                     onClick={handleNextQuestion}
-                    className="w-full py-3 px-6 rounded-lg font-medium bg-green-800 hover:bg-green-700 text-white transform hover:scale-[1.02] transition-all duration-200 mt-4"
+                    className="btn btn-lg btn-primary mt-4 w-full"
                   >
                     {quizState.currentQuestion === questions.length - 1
                       ? 'Finalizar Quiz'
@@ -326,10 +340,7 @@ const QuizSection: React.FC<QuizSectionProps> = ({ questions }) => {
                 <button
                   onClick={handleConfirmAnswer}
                   disabled={selectedAnswer === null}
-                  className={`w-full py-3 px-6 rounded-lg font-medium transition-all duration-200 ${selectedAnswer !== null
-                    ? 'bg-green-800 hover:bg-green-700 text-white transform hover:scale-[1.02]'
-                    : 'bg-gray-300 text-gray-500 cursor-not-allowed'
-                    }`}
+                  className="btn btn-lg btn-primary mt-8 w-full"
                 >
                   {quizState.currentQuestion === questions.length - 1
                     ? 'Finalizar Quiz'
