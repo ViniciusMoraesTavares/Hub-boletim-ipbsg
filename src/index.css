@@ -50,22 +50,67 @@
 }
 
 @layer components {
-  /* Grade de layout */
+  /* ---- Grade e ritmo ---- */
   .container-page {
     @apply mx-auto w-full max-w-7xl px-5 sm:px-6 lg:px-8;
   }
 
-  /* Ritmo vertical das seções */
   .section {
     @apply scroll-mt-24 py-20 md:py-28;
   }
 
-  /* Superfícies */
+  .section-tight {
+    @apply scroll-mt-24 py-14 md:py-20;
+  }
+
+  /* ---- Tipografia editorial ---- */
+  .eyebrow {
+    @apply inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.24em] text-brand-500;
+  }
+
+  .eyebrow-on-dark {
+    @apply inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.24em] text-brand-300;
+  }
+
+  .title-xl {
+    @apply font-display text-4xl font-semibold leading-[1.08] tracking-tight text-brand-900 sm:text-5xl lg:text-6xl;
+  }
+
+  .title-lg {
+    @apply font-display text-3xl font-semibold leading-tight tracking-tight text-brand-900 sm:text-4xl;
+  }
+
+  .title-md {
+    @apply font-display text-2xl font-semibold leading-snug text-brand-900 sm:text-3xl;
+  }
+
+  .lead {
+    @apply text-base leading-relaxed text-slate-600 sm:text-lg;
+  }
+
+  /* Leitura confortável das pastorais */
+  .prose-pastoral p {
+    @apply text-justify text-[1.02rem] leading-[2] text-slate-700 sm:text-[1.075rem];
+  }
+
+  .prose-pastoral p + p {
+    @apply mt-6;
+  }
+
+  /* ---- Superfícies ---- */
   .card {
     @apply rounded-3xl border border-brand-100 bg-white shadow-soft;
   }
 
-  /* Botões */
+  .card-interactive {
+    @apply card transition-all duration-300 hover:-translate-y-1 hover:border-brand-200 hover:shadow-card;
+  }
+
+  .surface-muted {
+    @apply rounded-3xl border border-brand-100 bg-brand-50/60;
+  }
+
+  /* ---- Botões ---- */
   .btn {
     @apply inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 text-sm font-semibold tracking-wide transition-all duration-300 disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:translate-y-0;
   }
@@ -82,6 +127,10 @@
     @apply border border-brand-200 bg-white text-brand-800 hover:-translate-y-0.5 hover:border-brand-300 hover:bg-brand-50 hover:shadow-soft;
   }
 
+  .btn-ghost {
+    @apply text-brand-800 hover:bg-brand-50;
+  }
+
   .btn-on-dark {
     @apply border border-white/50 text-white hover:-translate-y-0.5 hover:bg-white hover:text-brand-800;
   }
@@ -90,9 +139,26 @@
     @apply bg-white text-brand-800 shadow-card hover:-translate-y-0.5 hover:bg-brand-50;
   }
 
-  /* Divisor decorativo */
-  .divider {
-    @apply mx-auto mt-6 h-px w-24 bg-brand-200;
+  /* ---- Elementos auxiliares ---- */
+  .chip {
+    @apply inline-flex items-center gap-1.5 rounded-full border border-brand-100 bg-brand-50 px-3 py-1 text-xs font-semibold uppercase tracking-wide text-brand-700;
+  }
+
+  .rule {
+    @apply h-px w-full bg-brand-100;
+  }
+
+  .link-quiet {
+    @apply inline-flex items-center gap-1.5 font-medium text-brand-700 transition-colors hover:text-brand-900;
+  }
+
+  /* Indicador da seção ativa na navegação */
+  .nav-link {
+    @apply relative rounded-full px-3.5 py-2 text-sm font-medium text-slate-600 transition-colors duration-200 hover:bg-brand-50 hover:text-brand-800;
+  }
+
+  .nav-link-active {
+    @apply bg-brand-50 text-brand-800;
   }
 }
 

@@ -1,7 +1,8 @@
 import React, { useEffect, useState } from 'react';
+import { Menu, X, Download } from 'lucide-react';
 import { HeaderProps } from '../types';
-import { Menu, X } from 'lucide-react';
-import { FaChurch, FaBible, FaUserFriends, FaRegLightbulb, FaWhatsapp } from 'react-icons/fa';
+import { Link, useRouter } from '../router/Router';
+import { navItems } from '../data/nav';
 
 // Tipo para o evento 'beforeinstallprompt' (não presente nas libs padrão do TS)
 type BeforeInstallPromptEvent = Event & {
@@ -10,14 +11,7 @@ type BeforeInstallPromptEvent = Event & {
 };
 
 const Header: React.FC<HeaderProps> = ({ isMenuOpen, setIsMenuOpen }) => {
-  const menuItems = [
-    { name: 'Pastoral', icon: FaBible, href: '#boletim' },
-    { name: 'Sobre', icon: FaChurch, href: '#info' },
-    { name: 'Sociedades', icon: FaUserFriends, href: '#sociedades' },
-    { name: 'Quiz', icon: FaRegLightbulb, href: '#quiz' },
-    { name: 'Contato', icon: FaWhatsapp, href: '#contato' },
-  ];
-
+  const { path } = useRouter();
   const [deferredPrompt, setDeferredPrompt] = useState<BeforeInstallPromptEvent | null>(null);
   const [canInstall, setCanInstall] = useState(false);
 
@@ -32,6 +26,11 @@ const Header: React.FC<HeaderProps> = ({ isMenuOpen, setIsMenuOpen }) => {
     return () => window.removeEventListener('beforeinstallprompt', handler);
   }, []);
 
+  // Fecha o menu ao trocar de rota
+  useEffect(() => {
+    setIsMenuOpen(false);
+  }, [path, setIsMenuOpen]);
+
   const handleInstallClick = async () => {
     if (!deferredPrompt) return;
     await deferredPrompt.prompt();
@@ -42,30 +41,18 @@ const Header: React.FC<HeaderProps> = ({ isMenuOpen, setIsMenuOpen }) => {
     }
   };
 
-  const handleMenuClick = (href: string) => {
-    setIsMenuOpen(false);
-    const element = document.querySelector(href);
-    element?.scrollIntoView({ behavior: 'smooth' });
-  };
+  const isActive = (to: string) => (to === '/' ? path === '/' : path.startsWith(to));
 
   return (
     <header className="fixed inset-x-0 top-0 z-50 border-b border-brand-100/70 bg-white/85 backdrop-blur-md">
       <div className="container-page">
-        <div className="flex h-16 items-center justify-between gap-4 md:h-[4.5rem]">
+        <div className="flex h-16 items-center justify-between gap-4 lg:h-[4.5rem]">
           {/* Logo */}
-          <a
-            href="#home"
-            onClick={(e) => {
-              e.preventDefault();
-              const element = document.querySelector('#home');
-              element?.scrollIntoView({ behavior: 'smooth' });
-            }}
-            className="group flex cursor-pointer items-center gap-3"
-          >
+          <Link to="/" className="group flex items-center gap-3">
             <span className="grid h-11 w-11 shrink-0 place-items-center rounded-2xl bg-brand-50 ring-1 ring-brand-100 transition-colors duration-300 group-hover:bg-brand-100">
               <img
                 src="/images/ipbsg_ico_convert.webp"
-                alt="Logo IPB"
+                alt="Logo IPB de Santa Gertrudes"
                 className="h-8 w-8 object-contain"
               />
             </span>
@@ -74,81 +61,83 @@ const Header: React.FC<HeaderProps> = ({ isMenuOpen, setIsMenuOpen }) => {
                 IPB de Santa Gertrudes
               </span>
             </span>
-          </a>
+          </Link>
 
-          {/* Desktop Menu */}
-          <nav className="hidden items-center gap-1 md:flex" aria-label="Navegação principal">
-            {menuItems.map((item) => {
-              const IconComponent = item.icon;
-              return (
-                <button
-                  key={item.name}
-                  onClick={() => handleMenuClick(item.href)}
-                  className="group inline-flex items-center gap-2 rounded-full px-3.5 py-2 text-sm font-medium text-slate-600 transition-colors duration-200 hover:bg-brand-50 hover:text-brand-800"
-                >
-                  <IconComponent
-                    size={16}
-                    className="text-brand-500 transition-colors duration-200 group-hover:text-brand-700"
-                  />
-                  <span>{item.name}</span>
-                </button>
-              );
-            })}
+          {/* Menu desktop */}
+          <nav className="hidden items-center gap-0.5 lg:flex" aria-label="Navegação principal">
+            {navItems.map((item) => (
+              <Link
+                key={item.to}
+                to={item.to}
+                aria-current={isActive(item.to) ? 'page' : undefined}
+                className={`nav-link ${isActive(item.to) ? 'nav-link-active' : ''}`}
+              >
+                {item.name}
+              </Link>
+            ))}
           </nav>
 
-          {/* Mobile Actions */}
-          <div className="flex items-center gap-2 md:hidden">
+          {/* Ações à direita */}
+          <div className="flex items-center gap-2">
             {canInstall && (
               <button
                 onClick={handleInstallClick}
-                className="inline-flex items-center gap-2 rounded-full border border-brand-200 bg-white px-3 py-2 text-brand-800 transition-colors hover:bg-brand-50"
-                aria-label="Instalar aplicativo"
+                className="hidden items-center gap-2 rounded-full border border-brand-200 bg-white px-3.5 py-2 text-sm font-medium text-brand-800 transition-colors hover:bg-brand-50 sm:inline-flex"
               >
-                <img src="/images/ipbsg_ico_convert.webp" alt="Instalar" className="h-5 w-5" />
-                <span className="text-sm font-medium">Instalar</span>
+                <Download size={16} aria-hidden="true" />
+                Instalar
               </button>
             )}
             <button
-              className="grid h-10 w-10 place-items-center rounded-xl border border-brand-100 text-brand-800 transition-colors duration-200 hover:bg-brand-50"
+              className="grid h-10 w-10 place-items-center rounded-xl border border-brand-100 text-brand-800 transition-colors duration-200 hover:bg-brand-50 lg:hidden"
               onClick={() => setIsMenuOpen(!isMenuOpen)}
               aria-label={isMenuOpen ? 'Fechar menu' : 'Abrir menu'}
               aria-expanded={isMenuOpen}
+              aria-controls="mobile-menu"
             >
               {isMenuOpen ? <X size={22} /> : <Menu size={22} />}
             </button>
           </div>
         </div>
-
-        {/* Mobile Menu */}
-        {isMenuOpen && (
-          <div className="animate-fade-in border-t border-brand-100 pb-4 md:hidden">
-            <nav className="grid gap-1 pt-3" aria-label="Navegação mobile">
-              {canInstall && (
-                <button
-                  onClick={handleInstallClick}
-                  className="flex w-full items-center gap-3 rounded-2xl px-4 py-3 text-brand-800 transition-colors duration-200 hover:bg-brand-50"
-                >
-                  <img src="/images/ipbsg_ico_convert.webp" alt="Instalar" className="h-5 w-5" />
-                  <span className="font-medium">Instalar aplicativo</span>
-                </button>
-              )}
-              {menuItems.map((item) => {
-                const IconComponent = item.icon;
-                return (
-                  <button
-                    key={item.name}
-                    onClick={() => handleMenuClick(item.href)}
-                    className="flex w-full items-center gap-3 rounded-2xl px-4 py-3 text-brand-800 transition-colors duration-200 hover:bg-brand-50"
-                  >
-                    <IconComponent size={18} className="text-brand-500" />
-                    <span className="font-medium">{item.name}</span>
-                  </button>
-                );
-              })}
-            </nav>
-          </div>
-        )}
       </div>
+
+      {/* Menu mobile */}
+      {isMenuOpen && (
+        <div
+          id="mobile-menu"
+          className="animate-fade-in border-t border-brand-100 bg-white/95 pb-5 backdrop-blur-md lg:hidden"
+        >
+          <nav className="container-page grid gap-1 pt-4" aria-label="Navegação mobile">
+            {navItems.map((item) => {
+              const Icon = item.icon;
+              const active = isActive(item.to);
+              return (
+                <Link
+                  key={item.to}
+                  to={item.to}
+                  aria-current={active ? 'page' : undefined}
+                  className={`flex w-full items-center gap-3 rounded-2xl px-4 py-3 text-brand-800 transition-colors duration-200 hover:bg-brand-50 ${
+                    active ? 'bg-brand-50' : ''
+                  }`}
+                >
+                  <Icon size={18} className="text-brand-500" aria-hidden="true" />
+                  <span className="font-medium">{item.name}</span>
+                </Link>
+              );
+            })}
+
+            {canInstall && (
+              <button
+                onClick={handleInstallClick}
+                className="mt-1 flex w-full items-center gap-3 rounded-2xl border border-brand-200 px-4 py-3 text-left text-brand-800 transition-colors duration-200 hover:bg-brand-50"
+              >
+                <Download size={18} aria-hidden="true" />
+                <span className="font-medium">Instalar aplicativo</span>
+              </button>
+            )}
+          </nav>
+        </div>
+      )}
     </header>
   );
 };

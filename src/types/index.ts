@@ -36,4 +36,12 @@ export interface Bulletin {
   date: string;
   pdf: string;
   version: string;
+  /** Caminho da imagem de capa (usado apenas na edição atual). */
+  cover?: string;
+}
+
+export interface Pastoral {
+  title: string;
+  author: string;
+  paragraphs: string[];
 }
