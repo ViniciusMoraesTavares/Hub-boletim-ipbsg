@@ -1,11 +1,12 @@
+
 import { Bulletin, Pastoral } from '../types';
 
+import pdf737 from '/pdf/737 - A autoridade do Filho amado - Boletim virtual.pdf';
 import pdf736 from '/pdf/736 - Uma igreja que produz frutos - Boletim virtual.pdf';
 import pdf735 from '/pdf/735 - Quando Jesus passa - Boletim virtual.pdf';
 import pdf734 from '/pdf/734 - Deixem vir a mim os pequeninos - Boletim virtual.pdf';
 import pdf733 from '/pdf/733 - Até aqui nos ajudou o Senhor - Boletim virtual.pdf';
 import pdf732 from '/pdf/732 - Quando a lei nos conduz a Cristo - Boletim virtual.pdf';
-import pdf731 from '/pdf/731 - Casamento uma aliança diante de Deus - Boletim virtual.pdf';
 
 /**
  * ============================================================================
@@ -24,64 +25,58 @@ import pdf731 from '/pdf/731 - Casamento uma aliança diante de Deus - Boletim v
 
 // ---- 1. Edição atual -------------------------------------------------------
 export const currentBulletin: Bulletin = {
-  title: 'Uma igreja que produz frutos - Boletim',
-  date: '20/12/2026',
-  version: '736',
-  pdf: pdf736,
+  title: 'A autoridade do Filho amado - Boletim',
+  date: '27/12/2026',
+  version: '737',
+  pdf: pdf737,
   cover: '/images/capa_pastoral.png',
 };
 
 // ---- 2. Pastoral da semana -------------------------------------------------
 export const pastoral: Pastoral = {
-  title: 'Uma igreja que produz frutos',
+  title: 'A autoridade do Filho amado',
   author: 'Rev. Júlio Alexandre',
   paragraphs: [
-    'Jesus entra em Jerusalém montado em um jumentinho como o Rei humilde anunciado pelos profetas. O povo o recebe com capas, ramos e aclamações, mas Jesus procura algo além de celebrações: ele procura frutos.',
+    'Jesus retorna ao templo e é confrontado pelos líderes religiosos: “Com que autoridade fazes estas coisas?”. Eles não queriam conhecer a verdade, mas proteger sua posição e sua reputação. Por isso, quando Jesus pergunta se o batismo de João era do céu ou dos homens, preferem responder: “Não sabemos”. Em seguida, Jesus conta a parábola dos lavradores maus. O dono da vinha representa Deus; a vinha, o povo que ele plantou e cuidou; os servos enviados são os profetas; e o filho amado é o próprio Cristo. Deus demonstrou paciência enviando mensageiro após mensageiro, mas os lavradores rejeitaram, feriram e mataram seus enviados. Por fim, rejeitaram também o Filho. A parábola revela a gravidade da rebeldia humana. Deus concede privilégios, oferece oportunidades e chama ao arrependimento, mas sua paciência não deve ser confundida com aprovação.',
 
-    'No dia seguinte, encontra uma figueira cheia de folhas, mas sem frutos. As folhas indicavam que deveria haver frutos temporãos, porém a árvore era estéril. Essa figueira representa uma religiosidade de aparência, que parece viva por fora, mas não possui substância.',
-
-    'Em seguida, Jesus entra no templo e expulsa os comerciantes. O lugar destinado à oração de todas as nações havia sido transformado em mercado e exploração. O templo tinha atividade religiosa, mas havia perdido sua finalidade. A figueira sem frutos e o templo sem oração revelam o mesmo problema: aparência espiritual sem verdadeira comunhão com Deus. Essa mensagem também confronta a igreja.',
-
-    'Uma comunidade de discípulos deve ser casa de oração, casa de pecadores arrependidos, casa de perdão e casa para todas as nações. A oração é o termômetro da nossa vida com Deus. Ela não depende apenas de sentimentos, mas da confiança no caráter e nas promessas do Senhor.',
-
-    'Que Cristo purifique nossa religião, retire de nós toda aparência sem fruto e faça de nossa vida um templo vivo. Que sejamos uma igreja que ora, reconhece suas falhas, acolhe pessoas de todos os povos e pratica o perdão. O Rei veio para formar uma comunidade que frutifica para a glória de Deus.',
+    'A graça nos convida a voltar para o Senhor; não podemos usá-la como desculpa para continuar resistindo à sua autoridade. Os líderes pensaram que, eliminando o Filho, poderiam tomar posse da vinha. Entretanto, Jesus cita o Salmo 118: “A pedra que os construtores rejeitaram, essa veio a ser a principal pedra”. A cruz não foi uma derrota inesperada. A maldade humana foi real, mas não conseguiu frustrar o plano soberano de Deus. A pergunta continua diante de nós: o que faremos com Jesus? Podemos tentar controlar a religião, defender nossa imagem e resistir à sua autoridade, ou podemos dobrar os joelhos, arrepender-nos e adorá-lo. Que não sejamos lavradores infiéis, mas servos que reconhecem que a vinha pertence ao Senhor.',
   ],
 };
 
 // ---- 3. Edições anteriores (mais recente → mais antiga) --------------------
 export const previousBulletin1: Bulletin = {
+  title: 'Uma igreja que produz frutos',
+  date: '20/12/2026',
+  version: '736',
+  pdf: pdf736,
+};
+
+export const previousBulletin2: Bulletin = {
   title: 'Quando Jesus passa',
   date: '13/12/2026',
   version: '735',
   pdf: pdf735,
 };
 
-export const previousBulletin2: Bulletin = {
+export const previousBulletin3: Bulletin = {
   title: 'Deixem vir a mim os pequeninos',
   date: '06/12/2026',
   version: '734',
   pdf: pdf734,
 };
 
-export const previousBulletin3: Bulletin = {
+export const previousBulletin4: Bulletin = {
   title: 'Até aqui nos ajudou o Senhor',
   date: '29/11/2026',
   version: '733',
   pdf: pdf733,
 };
 
-export const previousBulletin4: Bulletin = {
+export const previousBulletin5: Bulletin = {
   title: 'Quando a lei nos conduz a Cristo',
   date: '22/11/2026',
   version: '732',
   pdf: pdf732,
-};
-
-export const previousBulletin5: Bulletin = {
-  title: 'Casamento uma aliança diante de Deus',
-  date: '15/11/2026',
-  version: '731',
-  pdf: pdf731,
 };
 
 export const previousBulletins: Bulletin[] = [
